@@ -1,0 +1,133 @@
+<svg width="1200" height="400" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080F24" />
+      <stop offset="55%" stop-color="#0D162B" />
+      <stop offset="100%" stop-color="#151F38" />
+    </linearGradient>
+    <radialGradient id="purple-glow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#080F24" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyan-glow" cx="22%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#080F24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="cyan-text" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="cube-top" x1="70" y1="90" x2="135" y2="125" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="cube-left" x1="70" y1="112" x2="102" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="cube-right" x1="102" y1="112" x2="135" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <linearGradient id="dome-glass" x1="815" y1="70" x2="965" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sand-grad" x1="1025" y1="115" x2="1085" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E879F9" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="lock-body" x1="860" y1="160" x2="920" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF" />
+      <stop offset="55%" stop-color="#C4B5FD" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background & Ambient Glows -->
+  <rect width="1200" height="400" rx="24" fill="url(#bg-grad)" />
+  <rect width="1200" height="400" rx="24" fill="url(#purple-glow)" />
+  <rect width="1200" height="400" rx="24" fill="url(#cyan-glow)" />
+  <rect x="1" y="1" width="1198" height="398" rx="23" stroke="#8B5CF6" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- Subtle Starfield -->
+  <circle cx="68" cy="52" r="2" fill="#22D3EE" opacity="0.7" />
+  <circle cx="310" cy="44" r="1.5" fill="#A78BFA" opacity="0.6" />
+  <circle cx="560" cy="68" r="2" fill="#E0E7FF" opacity="0.5" />
+  <circle cx="690" cy="340" r="1.8" fill="#22D3EE" opacity="0.55" />
+  <circle cx="770" cy="60" r="2" fill="#C4B5FD" opacity="0.7" />
+  <circle cx="1135" cy="82" r="2.2" fill="#22D3EE" opacity="0.75" />
+  <circle cx="1148" cy="295" r="1.6" fill="#A78BFA" opacity="0.6" />
+  <path d="M620 48L676 74" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Left Branding: 3D Cube Logo -->
+  <g transform="translate(0, 6)">
+    <path d="M102 88L135 106L102 124L69 106L102 88Z" fill="url(#cube-top)" />
+    <path d="M69 106L102 124V160L69 142V106Z" fill="url(#cube-left)" />
+    <path d="M135 106L102 124V160L135 142V106Z" fill="url(#cube-right)" />
+    <path d="M102 88L135 106V142L102 160L69 142V106L102 88Z" stroke="#C4B5FD" stroke-opacity="0.6" stroke-width="1.5" />
+  </g>
+
+  <!-- Brand Title -->
+  <text x="158" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1">
+    <tspan fill="#F8FAFC">Future</tspan><tspan fill="url(#text-grad)">Box</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="72" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#CBD5E1">
+    Cloud-Based Digital Time Capsule
+  </text>
+
+  <!-- Tagline -->
+  <text x="72" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">
+    <tspan fill="#F8FAFC">Preserve today. </tspan><tspan fill="url(#cyan-text)">Unlock tomorrow.</tspan>
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(72, 276)">
+    <rect x="0" y="0" width="164" height="36" rx="18" fill="#151F38" stroke="#8B5CF6" stroke-opacity="0.45" />
+    <text x="82" y="23" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#C4B5FD">Server-Enforced Lock</text>
+
+    <rect x="178" y="0" width="152" height="36" rx="18" fill="#151F38" stroke="#22D3EE" stroke-opacity="0.45" />
+    <text x="254" y="23" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#67E8F9">Live UTC Countdown</text>
+
+    <rect x="344" y="0" width="166" height="36" rx="18" fill="#151F38" stroke="#34D399" stroke-opacity="0.45" />
+    <text x="427" y="23" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6EE7B7">AWS EC2 + S3 Ready</text>
+  </g>
+
+  <!-- Right Illustration: Time Capsule Dome -->
+  <g>
+    <ellipse cx="890" cy="232" rx="108" ry="26" transform="rotate(-12 890 232)" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 5" />
+    <path d="M820 284V162C820 123.34 851.34 92 890 92C928.66 92 960 123.34 960 162V284H820Z" fill="url(#dome-glass)" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="2.2" />
+    <path d="M840 264V164C840 137 858 114 882 108" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Padlock inside dome -->
+    <path d="M866 178V164C866 150.7 876.7 140 890 140C903.3 140 914 150.7 914 164V178" stroke="#E0E7FF" stroke-width="7" stroke-linecap="round" />
+    <rect x="856" y="176" width="68" height="54" rx="12" fill="url(#lock-body)" />
+    <circle cx="890" cy="199" r="5.5" fill="#1E1B4B" />
+    <path d="M890 203V215" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Dome Base -->
+    <rect x="808" y="280" width="164" height="18" rx="9" fill="#1E2949" stroke="#8B5CF6" stroke-opacity="0.55" />
+    <path d="M816 298H964L956 322H824L816 298Z" fill="#1E293B" />
+    <circle cx="890" cy="310" r="10" fill="#0F172A" stroke="#22D3EE" stroke-width="1.8" />
+    <path d="M890 304V310L895 313" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+
+  <!-- Right Illustration: Futuristic Hourglass -->
+  <g transform="translate(10, 12)">
+    <rect x="1020" y="114" width="76" height="12" rx="5" fill="#312E81" stroke="#A78BFA" />
+    <rect x="1020" y="284" width="76" height="12" rx="5" fill="#312E81" stroke="#A78BFA" />
+    <path d="M1030 126H1086C1086 164 1065 186 1058 205C1065 224 1086 246 1086 284H1030C1030 246 1051 224 1058 205C1051 186 1030 164 1030 126Z" fill="#1E2949" fill-opacity="0.6" stroke="#C4B5FD" stroke-width="2" />
+    <path d="M1040 158H1076C1071 176 1062 190 1058 197C1054 190 1045 176 1040 158Z" fill="url(#sand-grad)" opacity="0.88" />
+    <path d="M1035 282H1081C1078 262 1067 251 1058 245C1049 251 1038 262 1035 282Z" fill="url(#sand-grad)" />
+    <line x1="1058" y1="199" x2="1058" y2="246" stroke="#E879F9" stroke-width="2.2" stroke-dasharray="3 3" />
+  </g>
+</svg>
