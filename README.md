@@ -144,16 +144,22 @@ Captured from the local application at `1440×900` using non-sensitive demo data
 
 ## 🏗️ Cloud Architecture
 
-FutureBox uses a single-service deployment on **Render** where Gunicorn runs the Flask API and serves the built React SPA (`frontend/dist`), backed by **Supabase PostgreSQL** and **Supabase Storage**:
+FutureBox uses a single-service deployment on **Render** where Gunicorn runs the Flask API and serves the built React SPA (`frontend/dist`), backed by **Supabase PostgreSQL** and **Supabase Storage**, with **GitHub** driving Blueprint deployments:
 
 ```mermaid
-flowchart LR
-    User["User Browser<br/>(React + TypeScript SPA)"] -->|HTTPS + Bearer JWT| Render["Render Web Service<br/>(Gunicorn + Flask API + React dist)"]
+flowchart TB
+    Dev["Developer"] -->|git push main| GH["GitHub Repository"]
+    GH -->|Render Blueprint Build| Render["Render Web Service<br/>(Gunicorn + Flask API + React dist)"]
+    User["User Browser<br/>(React + TypeScript SPA)"] -->|HTTPS + Bearer JWT| Render
     Render -->|SQLAlchemy + psycopg + SSL| SupaDB["Supabase PostgreSQL<br/>(Session Pooler)"]
     Render -->|Service Role REST API| SupaStore["Supabase Private Storage<br/>(Signed Download URLs)"]
-    Render -.->|Optional Local Mode| Local["SQLite + Private Local Dir"]
+    Render -.->|Local Dev Mode| Local["SQLite + Private Local Dir"]
     Render -.->|Optional AWS Mode| AWS["AWS S3 Private Bucket (Boto3)"]
 ```
+
+- **GitHub → Render:** Pushing to `main` triggers Render to build `frontend/dist`, install Python `3.12.8` dependencies, and launch Gunicorn.
+- **React → Flask/Gunicorn:** The SPA communicates with `/api/*` over HTTPS using JWT bearer tokens.
+- **Flask → Supabase PostgreSQL & Storage:** Metadata persists in PostgreSQL over SSL, while attachments use private Supabase Storage signed URLs *(production Storage upload and time-lock verification remain pending)*.
 
 ---
 
@@ -304,3 +310,14 @@ AWS_S3_BUCKET=<private-s3-bucket-name>
 - Optional client-side envelope encryption (Web Crypto API) before upload
 - Email/push notifications when a capsule unlocks
 - Multi-recipient shared capsules
+
+---
+
+## 📚 Documentation & Career Resources
+
+- [System Architecture & Database Schema](docs/ARCHITECTURE.md)
+- [REST API Documentation](docs/API_DOCUMENTATION.md)
+- [Render + Supabase Deployment Guide](docs/RENDER_DEPLOYMENT.md)
+- [AWS EC2 + S3 Deployment Guide](docs/AWS_DEPLOYMENT.md)
+- [Interview Preparation Guide (25 Q&As)](docs/INTERVIEW_GUIDE.md)
+- [Portfolio & Career Showcase](docs/PROJECT_SHOWCASE.md)

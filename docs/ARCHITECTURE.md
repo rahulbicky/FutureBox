@@ -1,52 +1,105 @@
-# FutureBox System Architecture
+# FutureBox Technical & Cloud Architecture
 
-## 1. High-Level Architecture
+## 1. End-to-End Cloud Architecture
 
-FutureBox follows a clean **Client–Server 3-Tier Cloud Architecture** with a pluggable storage adapter layer so the exact same codebase runs locally during development and in the cloud (AWS EC2 + S3 or Render + Supabase) in production.
-
-```mermaid
-flowchart LR
-    User["User Browser (React + TypeScript SPA)"] -->|HTTPS / REST + JWT| Proxy["Nginx Reverse Proxy / Gunicorn"]
-    Proxy --> Flask["Flask REST API + UTC Lock Guard"]
-    Flask -->|SQLAlchemy ORM| DB["SQLite (Local) / PostgreSQL (Cloud)"]
-    Flask -->|StorageAdapter| Local["Local Private Dir (local)"]
-    Flask -->|Boto3 + IAM Role| S3["AWS S3 Private Bucket (s3)"]
-    Flask -->|Service Role REST| Supa["Supabase Private Storage (supabase)"]
-```
-
----
-
-## 2. Time-Capsule Unlocking Sequence
-
-Unlocking is enforced **strictly on the backend** using UTC server time (`datetime.now(timezone.utc)`). No background cron job is required for basic unlocking, and changing the user's browser clock has zero effect.
+FutureBox uses a single-service deployment on **Render** backed by **Supabase PostgreSQL** and **Supabase Storage**, with **GitHub** serving as the source repository for Blueprint builds.
 
 ```mermaid
-sequenceDiagram
-    participant C as React Client
-    participant API as Flask API
-    participant DB as Database (UTC)
-    participant ST as Storage Adapter
+flowchart TB
+    Dev["Developer Push"] -->|git push main| GH["GitHub Repository<br/>(rahulbicky/FutureBox)"]
+    GH -->|Auto / Blueprint Build| RenderBuild["Render Build<br/>1. npm run build (React dist)<br/>2. pip install (Python 3.12.8)"]
+    RenderBuild --> RenderWeb
 
-    C->>API: GET /api/capsules/:id (Bearer JWT)
-    API->>DB: Fetch Capsule by id & verify user_id == current_user.id
-    API->>API: Compare server UTC now vs capsule.unlock_at
-    alt now < unlock_at (Locked)
-        API-->>C: 200 OK { status: "locked", time_remaining_seconds, NO message/attachment }
-    else now >= unlock_at (Unlocked)
-        API-->>C: 200 OK { status: "unlocked", message, attachment_name }
-        C->>API: GET /api/capsules/:id/attachment
-        API->>ST: Stream local file OR generate 120s presigned URL
-        ST-->>C: Private file content
+    User["User Browser<br/>(React 18 + TypeScript SPA)"] -->|HTTPS + Bearer JWT| RenderWeb
+    subgraph RenderWeb["Render Web Service (Gunicorn + Flask)"]
+        Gunicorn["Gunicorn WSGI Workers"] --> Flask["Flask REST API + Static SPA"]
     end
+
+    Flask -->|SQLAlchemy + psycopg + SSL| SupaDB["Supabase PostgreSQL<br/>(Session Pooler)"]
+    Flask -->|Service Role REST API| SupaStore["Supabase Private Storage<br/>(120s Signed URLs)"]
+    Flask -.->|Local Dev Mode| Local["SQLite + backend/private_uploads/"]
+    Flask -.->|Optional AWS Mode| S3["AWS S3 Private Bucket (Boto3)"]
+```
+
+### Component Interaction
+- **GitHub:** Hosts the source code (`render.yaml`, `.python-version`, `backend/`, `frontend/`). Pushing to `main` triggers Render builds.
+- **Render:** Builds the React SPA into `frontend/dist`, installs Python `3.12.8` dependencies, and runs Gunicorn (`run:app`).
+- **Gunicorn + Flask:** Gunicorn manages worker processes; Flask serves both `/api/*` REST endpoints and the static React SPA.
+- **React Frontend:** Renders the UI, attaches `Authorization: Bearer <token>` headers, and runs countdowns synchronized to `server_time`.
+- **Supabase PostgreSQL:** Stores `users` and `capsules` metadata over SSL (`sslmode=require`) via Supabase's Session Pooler.
+- **Supabase Storage:** Stores uploaded attachments privately and serves 120-second signed URLs after backend unlock verification. *(Note: Production Storage upload and live production time-lock verification remain pending.)*
+
+---
+
+## 2. Database Schema
+
+Defined in `backend/app/models/user.py` and `backend/app/models/capsule.py` using Flask-SQLAlchemy:
+
+```mermaid
+erDiagram
+    USERS ||--o{ CAPSULES : owns
+    USERS {
+        string id PK "UUID (36)"
+        string display_name "Not Null (80)"
+        string email UK "Indexed, Not Null (255)"
+        string password_hash "Werkzeug Hash (255)"
+        text preferences_json "JSON preferences"
+        datetime created_at "UTC Timestamp"
+    }
+    CAPSULES {
+        string id PK "UUID (36)"
+        string user_id FK "Indexed -> users.id"
+        string title "Not Null (120)"
+        text message "Not Null"
+        string category "Default: Personal (40)"
+        string attachment_key "Nullable Storage Key (255)"
+        string attachment_name "Nullable Filename (255)"
+        string attachment_mime "Nullable MIME Type (100)"
+        integer attachment_size "Nullable Size in Bytes"
+        boolean is_private "Default: True"
+        datetime created_at "UTC Timestamp"
+        datetime unlock_at "Indexed UTC Timestamp"
+    }
 ```
 
 ---
 
-## 3. Storage Abstraction Layer
+## 3. Authentication Flow
 
-Located in `backend/app/storage/`:
-- `base.py`: Defines the `StorageAdapter` interface (`save`, `get_download_response`, `delete`).
-- `local_storage.py`: Saves files with UUID filenames in `backend/private_uploads/` (outside any static web root) with `os.path.realpath` path-traversal checks.
-- `s3_storage.py`: Uses `boto3.client("s3")` with `AES256` server-side encryption and 120-second presigned URLs. Relies on EC2 IAM Roles or standard AWS credentials.
-- `supabase_storage.py`: Uses Supabase Storage REST API with backend-only `SUPABASE_SERVICE_ROLE_KEY` and generates 120-second signed URLs.
-- `factory.py`: Selects the adapter from `STORAGE_PROVIDER` and raises `StorageError` if misconfigured (no silent fallback to local storage).
+1. **Registration (`POST /api/auth/register`):** Validates display name, email format, and password strength (min 8 chars). Hashes password with `Werkzeug` (`generate_password_hash`), creates `User`, and returns an HS256 JWT (`JWT_EXPIRATION_HOURS=24`).
+2. **Login (`POST /api/auth/login`):** Rate-limited (`20` requests / `60s` per IP). Verifies password hash and returns a signed JWT.
+3. **Protected Requests (`@require_auth`):** Extracts `Authorization: Bearer <token>`, decodes HS256 JWT, loads `User`, and binds `g.current_user`.
+
+---
+
+## 4. Time-Lock Mechanism
+
+Unlocking is computed dynamically at request time using server UTC time—no background cron job is required:
+
+1. On creation (`POST /api/capsules`), `unlock_at` is parsed to UTC and rejected with `400` if `unlock_at <= datetime.now(timezone.utc)`.
+2. On read (`GET /api/capsules` or `GET /api/capsules/:id`), `Capsule.to_dict()` checks `now >= unlock_at`.
+3. **While Locked:** `message`, `attachment_name`, `attachment_mime`, and `attachment_size` are omitted from JSON responses, and `GET /api/capsules/:id/attachment` returns `403 Forbidden`.
+4. **Once Unlocked:** Full capsule content is returned and attachment streaming or a 120-second signed URL is permitted for the owner.
+
+---
+
+## 5. Storage Architecture
+
+`backend/app/storage/factory.py` selects one of three `StorageAdapter` implementations via `STORAGE_PROVIDER` (raising `StorageError` if misconfigured—never silently falling back):
+
+| Provider | Adapter | Storage Location | Download Mechanism |
+| :--- | :--- | :--- | :--- |
+| `local` | `LocalStorageAdapter` | `backend/private_uploads/` | Flask `send_file()` with `realpath` traversal guard |
+| `supabase` | `SupabaseStorageAdapter` | Private Supabase bucket | 120-second signed URL via Supabase REST API |
+| `s3` | `S3StorageAdapter` | Private AWS S3 bucket (`AES256`) | 120-second presigned URL via `boto3` |
+
+---
+
+## 6. Cloud Deployment Workflow
+
+1. Code is pushed to `github.com/rahulbicky/FutureBox` (`main` branch).
+2. Render reads `render.yaml` and `.python-version` (`3.12.8`).
+3. Render builds `frontend/dist` (`npm run build`) and installs `backend/requirements.txt` (including `psycopg[binary]==3.2.4`).
+4. Gunicorn starts `run:app`, which runs `db.create_all()` idempotently against Supabase PostgreSQL and serves `/api/*` + the React SPA.
+
+For endpoint details, see [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
