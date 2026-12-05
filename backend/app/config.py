@@ -19,6 +19,27 @@ def _get_or_create_dev_secret(env_var: str, app_env: str) -> str:
     return secrets.token_urlsafe(48)
 
 
+def normalize_database_url(raw_url: str, default_sqlite_path: Path) -> str:
+    url = (raw_url or "").strip()
+    if not url:
+        return f"sqlite:///{default_sqlite_path.as_posix()}"
+
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql+psycopg2://"):
+        url = url.replace("postgresql+psycopg2://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+    if url.startswith("postgresql+psycopg://") and "sslmode=" not in url:
+        is_local = "localhost" in url or "127.0.0.1" in url
+        if not is_local:
+            sep = "&" if "?" in url else "?"
+            url = f"{url}{sep}sslmode=require"
+
+    return url
+
+
 class Config:
     APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
     IS_PRODUCTION = APP_ENV == "production"
@@ -28,15 +49,15 @@ class Config:
     JWT_EXPIRATION_HOURS = int(os.getenv("JWT_EXPIRATION_HOURS", "24"))
 
     # Database
-    _raw_db_url = os.getenv("DATABASE_URL", "").strip()
-    if not _raw_db_url:
-        _default_db = BASE_DIR / "backend" / "futurebox.db"
-        _raw_db_url = f"sqlite:///{_default_db.as_posix()}"
-    elif _raw_db_url.startswith("postgres://"):
-        # SQLAlchemy 2.x requires postgresql://
-        _raw_db_url = _raw_db_url.replace("postgres://", "postgresql://", 1)
-    SQLALCHEMY_DATABASE_URI = _raw_db_url
+    SQLALCHEMY_DATABASE_URI = normalize_database_url(
+        os.getenv("DATABASE_URL", ""), BASE_DIR / "backend" / "futurebox.db"
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = (
+        {"pool_pre_ping": True, "pool_recycle": 300}
+        if SQLALCHEMY_DATABASE_URI.startswith("postgresql")
+        else {}
+    )
 
     # Storage
     STORAGE_PROVIDER = os.getenv("STORAGE_PROVIDER", "local").strip().lower()

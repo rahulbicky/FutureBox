@@ -1,7 +1,9 @@
 import io
 from datetime import datetime, timedelta, timezone
 import pytest
+from pathlib import Path
 from app import create_app
+from app.config import normalize_database_url
 from app.middleware.rate_limit import clear_rate_limits
 from app.models import Capsule, db
 from app.storage import StorageError, get_storage_adapter
@@ -291,3 +293,18 @@ def test_cloud_storage_does_not_silently_fallback():
                 "LOCAL_STORAGE_DIR": "/tmp",
             }
         )
+
+
+def test_postgres_url_normalization_and_ssl():
+    default_db = Path("/tmp/futurebox.db")
+    assert normalize_database_url("", default_db) == "sqlite:////tmp/futurebox.db"
+
+    pooler_url = "postgres://postgres.proj:pw@aws-0-ap-south-1.pooler.supabase.com:5432/postgres"
+    normalized = normalize_database_url(pooler_url, default_db)
+    assert normalized.startswith("postgresql+psycopg://")
+    assert "sslmode=require" in normalized
+
+    explicit_ssl = "postgresql://user:pw@db.example.com:5432/app?sslmode=verify-full"
+    normalized_explicit = normalize_database_url(explicit_ssl, default_db)
+    assert normalized_explicit.startswith("postgresql+psycopg://")
+    assert normalized_explicit.endswith("sslmode=verify-full")
