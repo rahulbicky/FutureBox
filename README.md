@@ -6,33 +6,26 @@
 
 ### **Preserve today. Unlock tomorrow.**
 
-*A cloud-ready digital time capsule platform that seals personal letters, goals, and attachments until a chosen future UTC timestamp.*
+*A cloud-based digital time capsule platform that seals personal letters, goals, and attachments until a chosen future UTC timestamp.*
 
 <br />
 
-<!-- Implemented & Verified Stack Badges -->
+[![Live Demo](https://img.shields.io/badge/Live_Demo-futurebox.onrender.com-22D3EE?style=for-the-badge&logo=render&logoColor=080F24)](https://futurebox.onrender.com)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=080F24)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.1-8B5CF6?style=for-the-badge&logo=flask&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Local_DB-22D3EE?style=for-the-badge&logo=sqlite&logoColor=080F24)
-![Backend Tests](https://img.shields.io/badge/Backend_Tests-8%2F8_Passing-34D399?style=for-the-badge&logo=pytest&logoColor=080F24)
-
-<!-- Supported Cloud Deployment Platform Badges -->
-![AWS EC2](https://img.shields.io/badge/AWS_EC2-Supported_Deploy-FF9900?style=flat-square&logo=amazonec2&logoColor=white)
-![AWS S3](https://img.shields.io/badge/AWS_S3-Supported_Storage-569A31?style=flat-square&logo=amazons3&logoColor=white)
-![Render](https://img.shields.io/badge/Render-Alt_Deploy-46E3B7?style=flat-square&logo=render&logoColor=080F24)
-![Supabase](https://img.shields.io/badge/Supabase-Alt_DB_%26_Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=080F24)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-3ECF8E?style=for-the-badge&logo=postgresql&logoColor=white)
+![Local Tests](https://img.shields.io/badge/Local_Tests-9%2F9_Passing-34D399?style=for-the-badge&logo=pytest&logoColor=080F24)
 
 <p>
-  <a href="#-project-overview">Overview</a> •
-  <a href="#-application-preview">Screenshots</a> •
-  <a href="#-system-architecture">Architecture</a> •
-  <a href="#-aws-cloud-integration">AWS Support</a> •
-  <a href="#-local-installation-guide">Installation</a> •
-  <a href="#-api-overview">API</a> •
-  <a href="#-testing-and-quality-assurance">Tests</a>
+  <a href="https://futurebox.onrender.com">Live Demo</a> •
+  <a href="#-project-overview--problem-statement">Overview</a> •
+  <a href="#-application-screenshots">Screenshots</a> •
+  <a href="#-cloud-architecture">Architecture</a> •
+  <a href="#-render--supabase-postgresql-integration">Render &amp; Supabase</a> •
+  <a href="#-local-installation">Local Setup</a>
 </p>
 
 </div>
@@ -41,39 +34,56 @@
 
 ## 📋 Table of Contents
 
-1. [Project Overview](#-project-overview)
-2. [Application Preview](#-application-preview)
-3. [Key Features](#-key-features)
-4. [How FutureBox Works](#-how-futurebox-works)
+1. [Project Overview & Problem Statement](#-project-overview--problem-statement)
+2. [Live Demo](#-live-demo)
+3. [Key Features & Functionality](#-key-features--functionality)
+4. [Application Screenshots](#-application-screenshots)
 5. [Technology Stack](#-technology-stack)
-6. [System Architecture](#-system-architecture)
-7. [AWS Cloud Integration](#-aws-cloud-integration)
-8. [Alternative Cloud Deployment](#-alternative-cloud-deployment)
-9. [Security and Privacy](#-security-and-privacy)
-10. [Local Installation Guide](#-local-installation-guide)
-11. [Environment Configuration](#-environment-configuration)
-12. [API Overview](#-api-overview)
-13. [Project Structure](#-project-structure)
-14. [Testing and Quality Assurance](#-testing-and-quality-assurance)
-15. [Future Enhancements](#-future-enhancements)
-16. [Author](#-author)
-17. [Acknowledgements](#-acknowledgements)
+6. [Cloud Architecture](#-cloud-architecture)
+7. [Render & Supabase PostgreSQL Integration](#-render--supabase-postgresql-integration)
+8. [Supabase Storage Integration](#-supabase-storage-integration)
+9. [Authentication & Time-Lock Security Mechanism](#-authentication--time-lock-security-mechanism)
+10. [Project Folder Structure](#-project-folder-structure)
+11. [Local Installation](#-local-installation)
+12. [Environment Variable Configuration](#-environment-variable-configuration)
+13. [Future Enhancements](#-future-enhancements)
 
 ---
 
-## 🌟 Project Overview
+## 🌟 Project Overview & Problem Statement
 
-**FutureBox** is a full-stack cloud-based digital time capsule application designed for preserving personal letters, memories, photos, and future goals until a user-selected future date and time.
+### The Problem
+Digital memories—letters, milestones, photos, and personal goals—are typically scattered across folders or cloud drives with no temporal access control. Standard cloud storage cannot enforce a "do not open until this future date" rule, and client-side countdown apps are easily bypassed by changing the browser or system clock.
 
-Unlike simple reminder apps, FutureBox enforces **server-side temporal access control**: once a capsule is sealed, its private message and attachment remain inaccessible on the backend until the server's trusted UTC clock reaches the scheduled unlock timestamp. Changing the browser clock or inspecting API responses before the unlock time will never reveal sealed content.
-
-> **Runtime Transparency:** By default, FutureBox runs 100% locally with SQLite and private server-side file storage (`STORAGE_PROVIDER=local`), requiring zero paid APIs or cloud accounts. Production adapters for **AWS EC2 + S3** and **Render + Supabase** are implemented and configurable via environment variables.
+### The Solution
+**FutureBox** is a full-stack digital time capsule application that enforces **server-side UTC time-locking**. Users compose messages, attach photos or documents, and seal them with a future unlock timestamp. While locked, the Flask backend omits private message bodies and blocks attachment downloads—ensuring sealed content cannot be accessed early via UI inspection or client clock manipulation.
 
 ---
 
-## 🖼️ Application Preview
+## 🌐 Live Demo
 
-All screenshots below were captured from the live running application at `1440×900` using non-sensitive demo data.
+- **Web Application:** [https://futurebox.onrender.com](https://futurebox.onrender.com)
+- **Health Endpoint:** `https://futurebox.onrender.com/api/health`
+
+> *Note: Hosted on Render's free tier; initial requests after inactivity may experience a cold-start delay. Production Supabase Storage uploads and live production time-lock behavior have not yet been formally verified in an end-to-end production test suite.*
+
+---
+
+## ✨ Key Features & Functionality
+
+- **JWT Authentication & Account Management:** Register, log in, log out, update display name & preferences, and change passwords with `Werkzeug` salted password hashing.
+- **Dashboard & Analytics:** Overview cards for Total, Locked, and Unlocked capsules, upcoming unlock highlight, search, status filtering, and loading skeletons.
+- **12-Hour AM/PM Capsule Scheduler:** Date and 12-hour (`AM`/`PM`) time picker with local timezone display, plus quick-unlock presets (`2 minutes`, `5 minutes`, `1 hour`, `1 day`).
+- **Live Synchronized Countdowns:** Real-time `Days : Hrs : Min : Sec` timers synchronized with backend `server_time` that automatically re-query the server when reaching zero.
+- **Private File Attachments:** Drag-and-drop upload for `JPG`, `JPEG`, `PNG`, `WEBP`, `GIF`, `PDF`, and `TXT` files (up to `5 MB`) with image preview before sealing.
+- **Unlocked Capsule Notifications:** Header notification bell showing unread unlocked capsules with one-click navigation and mark-as-read state.
+- **Pluggable Storage Layer:** Configurable `local`, `supabase`, and `s3` (AWS S3 via `boto3`) storage adapters behind a unified `StorageAdapter` interface.
+
+---
+
+## 🖼️ Application Screenshots
+
+Captured from the local application at `1440×900` using non-sensitive demo data:
 
 <table>
   <tr>
@@ -92,7 +102,7 @@ All screenshots below were captured from the live running application at `1440×
       <img src="docs/screenshots/03-dashboard.png" alt="FutureBox Dashboard" width="100%" />
     </td>
     <td width="50%" align="center">
-      <strong>Create Capsule (12h AM/PM &amp; Quick Presets)</strong><br />
+      <strong>Create Capsule</strong><br />
       <img src="docs/screenshots/04-create-capsule.png" alt="FutureBox Create Capsule" width="100%" />
     </td>
   </tr>
@@ -120,218 +130,79 @@ All screenshots below were captured from the live running application at `1440×
 
 ---
 
-## ✨ Key Features
-
-| Category | Capability | Details |
-| :--- | :--- | :--- |
-| **Vault & Timing** | **Server-Enforced Locking** | Unlock status is evaluated against backend UTC time (`datetime.now(timezone.utc)`). |
-| **Scheduling** | **12-Hour AM/PM & Quick Presets** | Clear 12-hour date/time picker with local timezone display plus `2 mins`, `5 mins`, `1 hour`, and `1 day` presets. |
-| **Live Feedback** | **Synchronized Countdowns** | Real-time `Days : Hrs : Min : Sec` timers that automatically trigger unlock verification when reaching zero. |
-| **Notifications** | **Unlocked Capsule Bell** | Header notification dropdown highlighting newly unlocked capsules with unread badges. |
-| **Attachments** | **Private File Uploads** | Supports `JPG`, `PNG`, `WEBP`, `GIF`, `PDF`, and `TXT` (up to `5 MB`) with drag-and-drop preview. |
-| **Organization** | **Search, Filter & Sort** | Filter by status (`Locked` / `Unlocked`) or category, search titles safely, and sort by unlock or creation date. |
-| **Cloud Storage** | **Pluggable Storage Adapters** | Cleanly switch between `local`, `s3` (AWS S3), and `supabase` (Supabase Storage) without changing app logic. |
-
----
-
-## ⚙️ How FutureBox Works
-
-1. **Compose & Configure:** Write a message, choose a category (`Personal`, `College Memories`, `Future Goals`, `Family`, `Friendship`, `Other`), optionally attach a photo or document, and pick a future unlock date and time.
-2. **Seal in UTC:** The backend validates that the unlock timestamp is in the future, converts it to UTC, saves the metadata in SQLAlchemy, and stores any attachment in private storage.
-3. **Wait with Live Countdown:** While `server_utc < unlock_at`, the API strips `message` and attachment metadata from responses and blocks `/api/capsules/:id/attachment` with `403 Forbidden`.
-4. **Automatic Unlock:** Once `server_utc >= unlock_at`, the capsule automatically opens—revealing the original message and allowing authenticated attachment preview or download.
-
----
-
 ## 🛠️ Technology Stack
 
-### Implemented & Verified Locally
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 18, TypeScript, Vite 6, Tailwind CSS 3.4, Framer Motion, React Router v7, Axios, Lucide React |
-| **Backend** | Python 3.11, Flask 3.1, Flask-SQLAlchemy, Flask-CORS, PyJWT, Werkzeug, Gunicorn, Pytest |
-| **Local Persistence** | SQLite (`backend/futurebox.db`) + Private Server Directory (`backend/private_uploads/`) |
-
-### Supported Cloud Deployment Targets *(Configurable via Environment Variables)*
-| Platform | Role in FutureBox |
-| :--- | :--- |
-| **AWS EC2** | Application hosting behind Nginx reverse proxy + Gunicorn WSGI server |
-| **AWS S3** | Private object storage via `boto3` with `AES256` server-side encryption & 120s presigned URLs |
-| **Render** | Free-tier PaaS single-service hosting via `render.yaml` |
-| **Supabase** | Managed PostgreSQL database + private Supabase Storage bucket |
+| **Backend** | Python 3.12 (`3.12.8` pinned via `.python-version`), Flask 3.1, Flask-SQLAlchemy, Flask-CORS, PyJWT, Werkzeug, Gunicorn |
+| **Database** | SQLite (local development) • PostgreSQL via `psycopg[binary]` (`3.2.4`) on Supabase (production) |
+| **Object Storage** | Local Private Directory (default) • Supabase Storage (`STORAGE_PROVIDER=supabase`) • AWS S3 via `boto3` (`STORAGE_PROVIDER=s3`) |
+| **Testing** | Pytest (9 local backend tests covering auth, ownership, UTC locking, and DB URL normalization) |
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ Cloud Architecture
 
-### Application Data & Storage Flow
+FutureBox uses a single-service deployment on **Render** where Gunicorn runs the Flask API and serves the built React SPA (`frontend/dist`), backed by **Supabase PostgreSQL** and **Supabase Storage**:
 
 ```mermaid
 flowchart LR
-    User["User Browser<br/>(React + TypeScript SPA)"] -->|HTTPS / REST + JWT| Server["Gunicorn + Flask REST API<br/>(UTC Lock Guard & Ownership Check)"]
-    Server -->|SQLAlchemy ORM| DB["SQLite (Local)<br/>or PostgreSQL (Cloud)"]
-    Server -->|StorageAdapter| Local["Local Private Dir<br/>(STORAGE_PROVIDER=local)"]
-    Server -->|Boto3 + IAM Role| S3["AWS S3 Private Bucket<br/>(STORAGE_PROVIDER=s3)"]
-    Server -->|Service Role REST| Supa["Supabase Private Bucket<br/>(STORAGE_PROVIDER=supabase)"]
-```
-
-### Capsule Lifecycle Workflow
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant FE as React Frontend
-    participant API as Flask Backend
-    participant DB as Database (UTC)
-    participant ST as Private Storage
-
-    U->>FE: Compose capsule + select future unlock time
-    FE->>API: POST /api/capsules (Bearer JWT)
-    API->>API: Validate future UTC unlock_at & attachment
-    API->>ST: Save file with UUID key
-    API->>DB: Store capsule metadata + UTC unlock_at
-    API-->>FE: 201 Created (status: "locked")
-
-    Note over FE,API: Countdown runs synced to server_time
-
-    FE->>API: GET /api/capsules/:id
-    API->>DB: Load capsule & check user_id == current_user.id
-    alt server UTC < unlock_at
-        API-->>FE: 200 OK (locked — message & attachment omitted)
-    else server UTC >= unlock_at
-        API-->>FE: 200 OK (unlocked — message & attachment metadata)
-        FE->>API: GET /api/capsules/:id/attachment
-        API->>ST: Stream private file or return 120s signed URL
-        ST-->>FE: Attachment content
-    end
+    User["User Browser<br/>(React + TypeScript SPA)"] -->|HTTPS + Bearer JWT| Render["Render Web Service<br/>(Gunicorn + Flask API + React dist)"]
+    Render -->|SQLAlchemy + psycopg + SSL| SupaDB["Supabase PostgreSQL<br/>(Session Pooler)"]
+    Render -->|Service Role REST API| SupaStore["Supabase Private Storage<br/>(Signed Download URLs)"]
+    Render -.->|Optional Local Mode| Local["SQLite + Private Local Dir"]
+    Render -.->|Optional AWS Mode| AWS["AWS S3 Private Bucket (Boto3)"]
 ```
 
 ---
 
-## ☁️ AWS Cloud Integration
+## 🚀 Render & Supabase PostgreSQL Integration
 
-> **Status:** Implemented and configurable (`STORAGE_PROVIDER=s3`); documented as a **supported deployment architecture** (not yet provisioned on a live AWS account).
-
-```mermaid
-flowchart TB
-    Client["End User Browser"] -->|HTTPS (443)| EC2
-    subgraph AWS["AWS Cloud (Supported Deployment Architecture)"]
-        subgraph EC2["AWS EC2 Instance (Ubuntu + IAM Role)"]
-            Nginx["Nginx Reverse Proxy"] --> Gunicorn["Gunicorn WSGI Workers"]
-            Gunicorn --> Flask["Flask API + Built React SPA"]
-            Flask --> SQLiteOrRDS["SQLite / Managed PostgreSQL"]
-        end
-        EC2 -->|Boto3 (IAM Temporary Credentials)| S3["Private AWS S3 Bucket<br/>(Block Public Access + SSE-AES256)"]
-        S3 -->|120s Presigned URL| Client
-    end
-```
-
-- **Zero Hardcoded Keys:** On EC2, `boto3` authenticates using an attached **IAM Role** (`FutureBox-EC2-S3-Role`).
-- **Private Bucket:** Public access is blocked; downloads use short-lived (`120s`) presigned URLs issued only after ownership and unlock verification.
-- See [docs/AWS_DEPLOYMENT.md](docs/AWS_DEPLOYMENT.md) for the complete step-by-step setup and resource cleanup guide.
+- **Blueprint (`render.yaml`):** Builds the React frontend (`npm install && npm run build`), installs Python dependencies (`pip install -r requirements.txt`), and starts Gunicorn (`gunicorn --bind 0.0.0.0:$PORT --workers 2 --timeout 120 run:app`).
+- **Python 3.12 Runtime:** `.python-version` and `PYTHON_VERSION=3.12.8` pin Python 3.12 for compatibility with `psycopg[binary]==3.2.4` and SQLAlchemy 2.x.
+- **Connection URL Normalization & SSL:** `normalize_database_url()` in `backend/app/config.py` rewrites `postgres://`, `postgresql://`, and `postgresql+psycopg2://` to `postgresql+psycopg://` and automatically appends `sslmode=require` for remote PostgreSQL hosts (such as Supabase's IPv4-compatible Session Pooler) while enabling `pool_pre_ping: True` and `pool_recycle: 300`.
+- **Safe Table Initialization:** `db.create_all()` runs at app startup to create missing tables without dropping or overwriting existing records.
 
 ---
 
-## 🚀 Alternative Cloud Deployment
+## 🗄️ Supabase Storage Integration
 
-For free-tier academic demos without AWS billing, FutureBox includes a single-service **`render.yaml`** blueprint pairing **Render** (compute) with **Supabase** (PostgreSQL + private Storage), avoiding Render's ephemeral filesystem limitations.
-
-- See [docs/RENDER_DEPLOYMENT.md](docs/RENDER_DEPLOYMENT.md) for setup instructions.
-- *Note: Render + Supabase is an alternative deployment option and does not independently satisfy an AWS-specific academic requirement.*
-
----
-
-## 🔒 Security and Privacy
-
-- **Password Security:** Passwords are salted and hashed with `Werkzeug` (`generate_password_hash`); plaintext passwords are never stored or returned.
-- **Stateless JWT Auth:** HS256 JWT tokens with configurable expiration (`JWT_EXPIRATION_HOURS=24`) and sliding-window rate limiting on `/api/auth/register` and `/api/auth/login`.
-- **Ownership Enforcement:** Every capsule endpoint verifies `capsule.user_id == current_user.id`, returning `403 Forbidden` to other users.
-- **Server-Enforced Unlocking:** Lock state is computed strictly from server UTC time; locked responses omit `message`, `attachment_name`, and `attachment_mime`, and `/attachment` returns `403`.
-- **Private Storage & Path Safety:** Local uploads live in `backend/private_uploads/` outside any static web folder, use UUID filenames, and validate `os.path.realpath` containment against path traversal.
-- **Git Safety:** `.gitignore` excludes `.env`, `.env.*`, `*.db`, `*.sqlite*`, `*.pem`, `*.key`, and `backend/private_uploads/`.
+Implemented in `backend/app/storage/supabase_storage.py`:
+- **Private Bucket:** Files are uploaded to a private Supabase Storage bucket (`SUPABASE_STORAGE_BUCKET`) using `SUPABASE_SERVICE_ROLE_KEY` exclusively on the backend—never exposed to the frontend.
+- **UUID Object Keys:** Uploaded files are stored under `capsules/<uuid><ext>` with `x-upsert: false`.
+- **Short-Lived Signed URLs:** Only after verifying JWT authentication, capsule ownership, and server UTC unlock time does the backend request a 120-second signed URL (`/storage/v1/object/sign/...`) for download or preview.
+- **No Silent Fallback:** If `STORAGE_PROVIDER=supabase` is set with missing or invalid credentials, `StorageError` is raised explicitly rather than falling back to Render's ephemeral local filesystem.
 
 ---
 
-## 💻 Local Installation Guide (Windows)
+## 🔒 Authentication & Time-Lock Security Mechanism
 
-### Option 1: Automated Setup
-```powershell
-.\scripts\setup_local.ps1
-```
-
-### Option 2: Manual Setup
-1. **Copy environment template:**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-2. **Setup Python backend:**
-   ```powershell
-   python -m venv backend\.venv
-   backend\.venv\Scripts\pip.exe install -r backend\requirements.txt
-   backend\.venv\Scripts\python.exe scripts\seed_demo.py
-   ```
-3. **Build React frontend:**
-   ```powershell
-   cd frontend
-   npm install
-   npm run build
-   cd ..
-   ```
-4. **Run the application:**
-   - **Single-server mode (Flask serves API + built React SPA):**
-     ```powershell
-     cd backend
-     .\.venv\Scripts\python.exe run.py
-     ```
-     Open **`http://127.0.0.1:5000`**
-   - **Development mode (Vite HMR + Flask API):**
-     Run `.\scripts\start_local.ps1` and open **`http://localhost:5173`**.
+1. **Password Hashing & JWT:** Passwords are hashed with `Werkzeug`; login and registration issue HS256 JWT tokens (`JWT_EXPIRATION_HOURS=24`) with sliding-window rate limiting on auth endpoints.
+2. **Strict Ownership Checks:** `GET /api/capsules/:id`, `DELETE /api/capsules/:id`, and `GET /api/capsules/:id/attachment` verify `capsule.user_id == g.current_user.id` and return `403 Forbidden` otherwise.
+3. **UTC Server-Side Lock Enforcement:**
+   - Every capsule stores `created_at` and `unlock_at` in UTC.
+   - `Capsule.to_dict()` compares `datetime.now(timezone.utc) >= capsule.unlock_at`.
+   - While locked, `message`, `attachment_name`, `attachment_mime`, and `attachment_size` are omitted from API responses, and `/api/capsules/:id/attachment` returns `403 Forbidden`.
+   - Local storage writes files to `backend/private_uploads/` (outside any static folder) with `os.path.realpath` containment checks.
 
 ---
 
-## ⚙️ Environment Configuration
-
-Copy `.env.example` to `.env` to customize local or cloud settings:
-
-| Variable | Default (`local`) | Description |
-| :--- | :--- | :--- |
-| `APP_ENV` | `development` | `development` or `production` (production requires explicit secrets) |
-| `STORAGE_PROVIDER` | `local` | `local`, `s3`, or `supabase` (fails explicitly if misconfigured) |
-| `DATABASE_URL` | `sqlite:///futurebox.db` | SQLite path or PostgreSQL connection URI |
-| `SECRET_KEY` / `JWT_SECRET_KEY` | Auto-generated in dev | Signing secrets (required in production) |
-| `AWS_REGION` / `AWS_S3_BUCKET` | `""` | Required when `STORAGE_PROVIDER=s3` |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | `""` | Required when `STORAGE_PROVIDER=supabase` |
-
----
-
-## 📡 API Overview
-
-| Domain | Endpoints |
-| :--- | :--- |
-| **Auth** | `POST /api/auth/register` • `POST /api/auth/login` • `POST /api/auth/logout` • `GET /api/auth/me` |
-| **Capsules** | `GET /api/capsules` • `POST /api/capsules` • `GET /api/capsules/:id` • `DELETE /api/capsules/:id` • `GET /api/capsules/:id/attachment` |
-| **Dashboard & Profile** | `GET /api/dashboard/stats` • `GET /api/profile` • `PUT /api/profile` • `PUT /api/profile/password` |
-| **System** | `GET /api/health` • `GET /api/system/info` |
-
-Full request/response details are available in [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
-
----
-
-## 📁 Project Structure
+## 📁 Project Folder Structure
 
 ```text
 FutureBox/
 ├── backend/
 │   ├── app/
-│   │   ├── middleware/          # JWT auth & sliding-window rate limiter
-│   │   ├── models/              # SQLAlchemy User & Capsule models
+│   │   ├── middleware/          # JWT auth & rate limiting
+│   │   ├── models/              # User & Capsule SQLAlchemy models
 │   │   ├── routes/              # auth, capsules, profile, system blueprints
 │   │   ├── services/            # Development-only demo seeder
-│   │   ├── storage/             # Local, AWS S3 (Boto3), Supabase adapters
-│   │   ├── utils/               # Input, UTC datetime & file validators
-│   │   ├── __init__.py          # Flask app factory & SPA static serving
-│   │   └── config.py            # Environment configuration
-│   ├── tests/test_futurebox.py  # Automated pytest suite
+│   │   ├── storage/             # Local, Supabase, and AWS S3 adapters
+│   │   ├── utils/               # Email, password, UTC, and file validators
+│   │   ├── __init__.py          # App factory, CORS, security headers, SPA serving
+│   │   └── config.py            # Environment config & PostgreSQL URL normalizer
+│   ├── tests/test_futurebox.py  # Local pytest suite (9 tests)
 │   ├── pytest.ini
 │   ├── requirements.txt
 │   └── run.py
@@ -339,7 +210,7 @@ FutureBox/
 │   ├── src/
 │   │   ├── components/          # CapsuleCard, CountdownTimer, SVG Illustrations
 │   │   ├── context/             # AuthContext
-│   │   ├── layouts/             # DashboardLayout (sidebar, bell notifications)
+│   │   ├── layouts/             # DashboardLayout (sidebar & notification bell)
 │   │   ├── pages/               # Landing, Auth, Dashboard, Create, Vault, Detail, Settings, About
 │   │   ├── services/api.ts
 │   │   ├── types/index.ts
@@ -349,63 +220,87 @@ FutureBox/
 ├── docs/
 │   ├── assets/banner.svg
 │   ├── screenshots/             # 1440x900 application screenshots
-│   ├── API_DOCUMENTATION.md
-│   ├── ARCHITECTURE.md
-│   ├── AWS_DEPLOYMENT.md
-│   ├── PROJECT_REPORT.md
-│   ├── RENDER_DEPLOYMENT.md
-│   └── VIVA_QUESTIONS.md
+│   └── *.md                     # Architecture, API, AWS, Render, Report, Viva docs
 ├── scripts/                     # setup_local.ps1, start_local.ps1, seed_demo.py
 ├── .env.example
 ├── .gitignore
+├── .python-version
 ├── render.yaml
 └── README.md
 ```
 
 ---
 
-## 🧪 Testing and Quality Assurance
+## 💻 Local Installation
 
-Run the automated backend test suite:
-```powershell
-cd backend
-.\.venv\Scripts\pytest.exe -v
+### Prerequisites
+- Python 3.11+ (3.12 recommended)
+- Node.js 18+ and npm
+
+### Setup & Run (Windows PowerShell)
+1. **Clone & copy environment template:**
+   ```powershell
+   git clone https://github.com/rahulbicky/FutureBox.git
+   cd FutureBox
+   Copy-Item .env.example .env
+   ```
+2. **Install backend dependencies & optionally seed local demo data:**
+   ```powershell
+   python -m venv backend\.venv
+   backend\.venv\Scripts\pip.exe install -r backend\requirements.txt
+   backend\.venv\Scripts\python.exe scripts\seed_demo.py
+   ```
+3. **Build frontend & run local server:**
+   ```powershell
+   cd frontend
+   npm install
+   npm run build
+   cd ..\backend
+   .\.venv\Scripts\python.exe run.py
+   ```
+   Open `http://127.0.0.1:5000` (or run `.\scripts\start_local.ps1` for separate Vite HMR dev mode at `http://localhost:5173`).
+
+4. **Run local backend tests:**
+   ```powershell
+   cd backend
+   .\.venv\Scripts\pytest.exe -v
+   ```
+
+---
+
+## ⚙️ Environment Variable Configuration
+
+Use placeholders in `.env` (never commit real secrets):
+
+```env
+APP_ENV=development
+FLASK_DEBUG=true
+STORAGE_PROVIDER=local
+
+# Local SQLite (default) or Supabase PostgreSQL Session Pooler URI:
+DATABASE_URL=sqlite:///futurebox.db
+# DATABASE_URL=postgresql://postgres.<project-ref>:<db-password>@<pooler-host>:5432/postgres
+
+# Required in production:
+SECRET_KEY=<your-random-secret-key>
+JWT_SECRET_KEY=<your-random-jwt-secret>
+JWT_EXPIRATION_HOURS=24
+
+# Supabase Storage (when STORAGE_PROVIDER=supabase):
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>
+SUPABASE_STORAGE_BUCKET=futurebox-capsules
+
+# AWS S3 (when STORAGE_PROVIDER=s3):
+AWS_REGION=<aws-region>
+AWS_S3_BUCKET=<private-s3-bucket-name>
 ```
-
-**Verified Test Results (`8 passed in 2.07s`):**
-- `test_health_and_system_info` — health & active storage/DB reporting
-- `test_auth_flow_and_validation` — registration, duplicate email `409`, wrong password `401`, JWT `/me`
-- `test_reject_past_unlock_date` — rejects past unlock timestamps with `400`
-- `test_locked_capsule_hides_private_content_and_blocks_attachment` — verifies `message` is omitted & `/attachment` returns `403`
-- `test_ownership_enforcement_across_users` — verifies cross-user read, download, and delete return `403`
-- `test_unlock_at_server_time_and_delete` — verifies server-time unlocking, attachment streaming, stats update, and file cleanup on delete
-- `test_profile_and_password_update` — verifies display name, preferences, and password update
-- `test_cloud_storage_does_not_silently_fallback` — verifies explicit `StorageError` when cloud config is missing
-
-**Frontend Production Build:**
-`tsc -b && vite build` compiles with zero TypeScript or bundler errors.
 
 ---
 
 ## 🔮 Future Enhancements
 
-- Optional client-side envelope encryption (Web Crypto API) for zero-knowledge message storage
-- Email/push notifications when a capsule unlocks via AWS SES or Resend
-- Shared family/group capsules with multi-recipient unlock permissions
-- Scheduled automated database backups to AWS S3
-
----
-
-## 👤 Author
-
-**FutureBox** — Individual College Cloud Computing Project  
-Built with Python Flask, React, TypeScript, and Tailwind CSS.
-
----
-
-## 🙏 Acknowledgements
-
-- [Shields.io](https://shields.io/) for documentation badges
-- [Mermaid.js](https://mermaid.js.org/) for GitHub-native architecture diagrams
-- [Lucide Icons](https://lucide.dev/) and [Framer Motion](https://www.framer.com/motion/) for UI iconography and transitions
-- [docs/VIVA_QUESTIONS.md](docs/VIVA_QUESTIONS.md) & [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for academic viva preparation
+- End-to-end production integration testing for Supabase Storage uploads and timed unlocks on Render
+- Optional client-side envelope encryption (Web Crypto API) before upload
+- Email/push notifications when a capsule unlocks
+- Multi-recipient shared capsules
